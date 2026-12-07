@@ -1,0 +1,13 @@
+/reports/
+__pycache__/
+*.py[cod]
+*.dll
+*.exe
+*.assets
+*.resource
+*.ipa
+*.mobileprovision
+*.p12
+*.cer
+*.log
+.venv/
