@@ -4,6 +4,10 @@ This is a separate engineering workspace inside the game installation folder. Th
 
 Generated local reports under `reports\` are excluded from Git because they contain data derived from the installed game. Never add the game executable, DLLs, resources, save files, or signing credentials to the repository.
 
+AssetRipper's reconstructed Unity project may be kept under `local\UnityProject\`; `/local/` is Git-ignored because that export contains game-derived resources, assemblies, and scripts. The export is not yet confirmed to import, compile, or run in Unity.
+
+The current local export targets Unity 5.0.0f4 and includes the five serialized build scenes. It is an intermediate asset-reconstruction result, not a playable port or a validated iOS build.
+
 ## Status
 
 - Stage 1: local inventory and compatibility assessment recorded in `docs\technical-audit.md`.

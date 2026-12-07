@@ -7,6 +7,7 @@ Inspected the installed `My Summer Car` directory in place on Windows. The audit
 ## Observed installation
 
 - The new Windows-side GameValidator preflight checked **36 required paths**: the executable, Unity data/resource files and sidecars, Mono runtime, and all 18 managed assemblies. All were present and non-empty; `mainData` identifies Unity **5.0.0f4**. All 18 required managed assemblies have valid CLI headers and are IL-only; the player executable and bundled Mono are valid PE32+ x86_64 binaries. The validator is `src\GameValidator\validate_install.py`; it checks structure and PE headers, not file authenticity, iOS compatibility, or game execution.
+- AssetRipper 2.0.0 exported a reconstructed project locally under `local\UnityProject`. Its `ProjectVersion.txt` is **5.0.0f4**; `EditorBuildSettings.asset` lists five scenes, and the export contains 16,117 files (1,242,665,292 bytes) including 1,094 C# script files. This verifies asset-to-project serialization, not that Unity can import, compile, render, or build it. No Unity Editor is installed on this host. The exported project contains game-derived files and is Git-ignored; it was not pushed to GitHub.
 - Unity version marker in `mysummercar_Data\mainData`: **5.0.0f4**.
 - `mysummercar.exe`: **PE32+, x86_64** (Windows player).
 - The 18 managed DLLs in `mysummercar_Data\Managed` are **PE32 / I386 CLI assemblies**. Their CLR headers mark them IL-only and do not require or prefer 32-bit execution. They are not ARM64 native libraries.
