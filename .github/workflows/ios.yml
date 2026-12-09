@@ -7,9 +7,11 @@ on:
 
 jobs:
   core-tests:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
+      - name: Check Xcode availability
+        run: xcodebuild -version
       - name: Validate Xcode project wiring
         run: python tools/validate_ios_project.py
       - name: Run Core tests
@@ -27,7 +29,7 @@ jobs:
   unsigned-ipa:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     needs: core-tests
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - name: Build unsigned iOS device app
