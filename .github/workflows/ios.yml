@@ -25,7 +25,7 @@ jobs:
           build
 
   unsigned-ipa:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     needs: core-tests
     runs-on: macos-latest
     steps:
