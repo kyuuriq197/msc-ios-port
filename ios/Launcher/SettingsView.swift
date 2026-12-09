@@ -60,7 +60,9 @@ struct SettingsView: View {
                     Button("Done") { dismiss() }
                 }
             }
-            .task(perform: loadOperations)
+            .task {
+                loadOperations()
+            }
         }
     }
 
