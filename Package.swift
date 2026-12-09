@@ -19,11 +19,11 @@ let package = Package(
         ),
         .testTarget(
             name: "LauncherCoreTests",
-            path: "tests/LauncherCoreTests",
             dependencies: [
                 "LauncherCore",
                 .product(name: "ZIPFoundation", package: "zipfoundation")
-            ]
+            ],
+            path: "tests/LauncherCoreTests"
         )
     ]
 )
