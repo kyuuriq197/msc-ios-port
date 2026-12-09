@@ -37,7 +37,7 @@ Inspected the installed `My Summer Car` directory in place on Windows. The audit
 
 ## Current blocker and next verification stage
 
-This host is Windows 10 x64 and has no Xcode, `xcodebuild`, iOS SDK, Apple signing environment, or ARM64 iOS device. It cannot create or test the requested ARM64 iOS runtime prototype or signed IPA. The Windows Mono load preflight is useful evidence that the installed Windows runtime can parse these DLLs, but is not evidence that the game runs on iOS.
+This host is Windows 10 x64 and has no Swift toolchain, Xcode, `xcodebuild`, iOS SDK, Apple signing environment, or ARM64 iOS device. It cannot build or test an iOS target, validate a device runtime, or produce a signed IPA. The Windows Mono load preflight is useful evidence that the installed Windows runtime can parse these DLLs, but is not evidence that the game runs on iOS.
 
 Windows-side work can continue by mapping more PlayMaker state machines, linking script classes to scene objects, and measuring asset export/import compatibility; none of those steps requires changing the installed game. The iOS-specific gate remains a supported Unity 5 iOS runtime or a justified migration, plus Xcode/Apple signing and an ARM64 device. GitHub-hosted macOS runners could compile an existing Xcode project, but cannot supply the missing Unity runtime or validate device behavior by themselves. The bundled Windows `mono.dll` and game assemblies remain untouched; an iOS runtime, signing, Metal rendering, physics parity, and a complete offline game are still unimplemented and unverified.
 
@@ -45,6 +45,8 @@ Windows-side work can continue by mapping more PlayMaker state machines, linking
 
 The public Unity repositories checked were [Unity-Technologies/mono](https://github.com/Unity-Technologies/mono) and [Unity-Technologies/UnityCsReference](https://github.com/Unity-Technologies/UnityCsReference). The former is a Mono implementation repository, not a Unity engine/player source drop; the latter is C# reference source, not a buildable Unity runtime. GitHub repository search for a Unity 5 iOS Mono runtime returned no candidate. These sources do not provide the native Unity 5 iOS renderer, engine, PhysX integration, or a Windows-to-iOS signing path. No game files were uploaded to GitHub.
 
-## Structure created
+## Native launcher
 
-The separate `src\` folders mark the requested component boundaries. They intentionally contain no placeholder implementations. `tools\audit_game.py` is a read-only local inventory; it does not launch, patch, or redistribute the game.
+The repository now includes a separate SwiftUI iPhone launcher at `ios\MySummerCarLauncher.xcodeproj` and a platform-neutral `Sources\LauncherCore` package. It imports user-selected folders or ZIP archives into the app sandbox, checks the same 36 required paths as the Windows preflight, and manages installation records. Users can repeat validation from installation details; reports are persisted, and Settings shows a bounded local log of import, validation, and delete operations. Its ZIP importer supports stored and DEFLATE entries, verifies extracted checksums, and blocks unsafe paths and symbolic links. The app does not load or execute Windows binaries; an iOS game runtime is intentionally not included and Launch remains disabled. See `README.md` for build commands and the macOS CI workflow.
+
+The Windows-side `src\GameValidator` remains separate from the app and checks a broader PC installation structure. `tools\audit_game.py` remains a read-only local inventory; it does not launch, patch, or redistribute the game. Swift tests, Xcode builds, device execution, and signed IPA creation were not verifiable on this Windows host.
