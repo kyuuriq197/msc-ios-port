@@ -1,0 +1,59 @@
+name: iOS launcher
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  core-tests:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Xcode availability
+        run: xcodebuild -version
+      - name: Validate Xcode project wiring
+        run: python tools/validate_ios_project.py
+      - name: Run Core tests
+        run: swift test
+      - name: Build iOS Simulator app
+        run: >-
+          xcodebuild
+          -project ios/MySummerCarLauncher.xcodeproj
+          -scheme Launcher
+          -sdk iphonesimulator
+          -destination 'generic/platform=iOS Simulator'
+          CODE_SIGNING_ALLOWED=NO
+          build
+
+  unsigned-ipa:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: core-tests
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build unsigned iOS device app
+        run: >-
+          xcodebuild
+          -project ios/MySummerCarLauncher.xcodeproj
+          -scheme Launcher
+          -configuration Release
+          -sdk iphoneos
+          -destination 'generic/platform=iOS'
+          -derivedDataPath "$RUNNER_TEMP/LauncherDerivedData"
+          CODE_SIGNING_ALLOWED=NO
+          CODE_SIGNING_REQUIRED=NO
+          build
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p "$RUNNER_TEMP/LauncherIPA/Payload"
+          cp -R "$RUNNER_TEMP/LauncherDerivedData/Build/Products/Release-iphoneos/Launcher.app" \
+            "$RUNNER_TEMP/LauncherIPA/Payload/Launcher.app"
+          cd "$RUNNER_TEMP/LauncherIPA"
+          /usr/bin/zip -qr "$RUNNER_TEMP/MSC-iOS-Launcher-unsigned.ipa" Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: msc-ios-launcher-unsigned-ipa
+          path: ${{ runner.temp }}/MSC-iOS-Launcher-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 7

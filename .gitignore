@@ -12,3 +12,6 @@ __pycache__/
 *.cer
 *.log
 .venv/
+.build/
+.swiftpm/
+DerivedData/

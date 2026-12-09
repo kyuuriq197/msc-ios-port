@@ -1,0 +1,167 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		A10000000000000000000001 /* LauncherApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* LauncherApp.swift */; };
+		A10000000000000000000002 /* LauncherModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* LauncherModel.swift */; };
+		A10000000000000000000003 /* LauncherView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* LauncherView.swift */; };
+		A10000000000000000000004 /* InstallationDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000004 /* InstallationDetailsView.swift */; };
+		A10000000000000000000005 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* SettingsView.swift */; };
+		A10000000000000000000006 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000007 /* PrivacyInfo.xcprivacy */; };
+		A10000000000000000000007 /* LauncherCore in Frameworks */ = {isa = PBXBuildFile; productRef = A80000000000000000000001 /* LauncherCore */; };
+		A20000000000000000000001 /* LauncherApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LauncherApp.swift; sourceTree = "<group>"; };
+		A20000000000000000000002 /* LauncherModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LauncherModel.swift; sourceTree = "<group>"; };
+		A20000000000000000000003 /* LauncherView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LauncherView.swift; sourceTree = "<group>"; };
+		A20000000000000000000004 /* InstallationDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstallationDetailsView.swift; sourceTree = "<group>"; };
+		A20000000000000000000005 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A20000000000000000000006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A20000000000000000000007 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A30000000000000000000001 /* Launcher.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Launcher.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A40000000000000000000001 /* Launcher */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000001 /* LauncherApp.swift */,
+				A20000000000000000000002 /* LauncherModel.swift */,
+				A20000000000000000000003 /* LauncherView.swift */,
+				A20000000000000000000004 /* InstallationDetailsView.swift */,
+				A20000000000000000000005 /* SettingsView.swift */,
+				A20000000000000000000006 /* Info.plist */,
+				A20000000000000000000007 /* PrivacyInfo.xcprivacy */,
+			);
+			path = Launcher;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				A40000000000000000000001 /* Launcher */,
+				A40000000000000000000003 /* Frameworks */,
+				A40000000000000000000004 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A40000000000000000000003 /* Frameworks */ = {isa = PBXGroup; children = (); name = Frameworks; sourceTree = "<group>"; };
+		A40000000000000000000004 /* Products */ = {isa = PBXGroup; children = (A30000000000000000000001 /* Launcher.app */,); name = Products; sourceTree = "<group>"; };
+		A50000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000001 /* LauncherApp.swift in Sources */,
+				A10000000000000000000002 /* LauncherModel.swift in Sources */,
+				A10000000000000000000003 /* LauncherView.swift in Sources */,
+				A10000000000000000000004 /* InstallationDetailsView.swift in Sources */,
+				A10000000000000000000005 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A50000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (A10000000000000000000007 /* LauncherCore in Frameworks */,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A50000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (A10000000000000000000006 /* PrivacyInfo.xcprivacy in Resources */,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A60000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Launcher/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kyuuriq197.msc-launcher;
+				PRODUCT_NAME = Launcher;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1";
+			};
+			name = Debug;
+		};
+		A60000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Launcher/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kyuuriq197.msc-launcher;
+				PRODUCT_NAME = Launcher;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1";
+			};
+			name = Release;
+		};
+		A70000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";};
+			name = Debug;
+		};
+		A70000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";};
+			name = Release;
+		};
+		A80000000000000000000001 /* LauncherCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A92000000000000000000001 /* XCLocalSwiftPackageReference ".." */;
+			productName = LauncherCore;
+		};
+		A90000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {A90000000000000000000002 = {CreatedOnToolsVersion = 15.0;};};
+			};
+			buildConfigurationList = A91000000000000000000001;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = A40000000000000000000002;
+			packageReferences = (A92000000000000000000001 /* XCLocalSwiftPackageReference ".." */,);
+			productRefGroup = A40000000000000000000004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (A90000000000000000000002 /* Launcher */,);
+		};
+		A90000000000000000000002 /* Launcher */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A91000000000000000000002;
+			buildPhases = (
+				A50000000000000000000001 /* Sources */,
+				A50000000000000000000002 /* Frameworks */,
+				A50000000000000000000003 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = Launcher;
+			packageProductDependencies = (A80000000000000000000001 /* LauncherCore */,);
+			productName = Launcher;
+			productReference = A30000000000000000000001 /* Launcher.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A91000000000000000000001 /* Project config list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A70000000000000000000001 /* Debug */, A70000000000000000000002 /* Release */,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A91000000000000000000002 /* Target config list */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A60000000000000000000001 /* Debug */, A60000000000000000000002 /* Release */,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A92000000000000000000001 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "..";
+		};
+	};
+	rootObject = A90000000000000000000001 /* Project object */;
+}
